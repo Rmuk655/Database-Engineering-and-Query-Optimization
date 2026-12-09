@@ -1,6 +1,5 @@
--- Group01_query.sql
--- Queries for Assignment 1 (Chinook Database)
--- Group Number: 01
+-- query.sql
+-- Business-analytics queries on the Chinook database
 
 -- Q1: Find the manager(s) to whom the most number of employees report to. Print such managers’ id, name and the total number of employees that report to them.
 

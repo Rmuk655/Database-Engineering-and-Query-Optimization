@@ -1,19 +1,19 @@
-## Task 2: Plan Switch Detection (Done on Krishnan's Laptop, Roll no: CS24BTECH11036)
+# Plan Switch Detection
 
 ### Objective
-The objective of this task is to identify all Plan switches where the PostgreSQL optimizer changes its execution plan strategy as the query parameter varies given a parametrized range query.
+The goal is to identify all Plan switches where the PostgreSQL optimizer changes its execution plan strategy as the query parameter varies given a parametrized range query.
 
 ---
 
 ### Problem Statement
-Implement an efficient algorithm to explore the parameter space to detect plan switches. Determine the valid parameter range for the query by examining the dataset. Perform this computation for all three assignment queries.
+Implement an efficient algorithm to explore the parameter space to detect plan switches. Determine the valid parameter range for the query by examining the dataset. Perform this computation for all three benchmark queries.
 
 ---
 
 ### Approach
 
-1. **Task 1 functions**
-   - The functions implemented in task 1 are rewritten here for comparing if 2 plans are equivalent or not.
+1. **Plan comparison functions**
+   - The functions from the plan comparison step are rewritten here for comparing if 2 plans are equivalent or not.
 
 2. **Get plan**
    - This is a helper function to fetch the execution plan for a specific date.
@@ -30,7 +30,7 @@ Implement an efficient algorithm to explore the parameter space to detect plan s
 
 ### Input Format
 The program does not accept any input through the command-line arguments as the 3 queries are hardcoded.
-We run it through the command line as: python3 task2.py
+We run it through the command line as: python3 plan_switch_detection.py
 
 ---
 
@@ -56,13 +56,13 @@ Plan Switch 2: 1992-02-21 and 1992-02-22
 ### Assumptions
 - PostgreSQL is accessible using the credentials specified in the code.
 - The data distribution in the 3 tables of the tpch_db database in PostgreSQL does not change during execution.
-- The Plan Comparator code from task1 works correct and is used to compare plans here.
+- The plan comparison code from [`../plan-comparison/`](../plan-comparison/) works correct and is used to compare plans here.
 - The lineitem, orders, customer table exists in the PostgreSQL database tpch_db.
 
 ---
 
 ### Files Included
-- `task2.py` – Python implementation for detection plan switches
+- `plan_switch_detection.py` – Python implementation for detection plan switches
 - `output.txt` - Lists all detected plan switches of each query.
 - `analysis.pdf` - Containing details of the dates at which each plan switch occurs, the plan before and the plan after.
 - `README.md` – Description of approach and usage
@@ -71,4 +71,4 @@ Plan Switch 2: 1992-02-21 and 1992-02-22
 
 ### Notes
 - The use of Binary search with time complexity O(log n) ensures efficiency and reduces the time taken for large datasets.
-- The core logic and main functions used to determine if 2 query plans are structurally identical in task1 are reused in task2.
+- The core logic and main functions used to determine if 2 query plans are structurally identical in the plan comparison step are reused here.

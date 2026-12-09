@@ -112,7 +112,7 @@ def main():
     params = []
     acl_sel = []
 
-    csv_path = "../partA/output.csv"
+    csv_path = "../selectivity-threshold/output.csv"
     with open(csv_path, newline="") as file:
         reader = csv.DictReader(file)
         for row in reader:

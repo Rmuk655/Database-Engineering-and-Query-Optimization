@@ -203,8 +203,8 @@ def main():
     cur.close()
     conn.close() 
 
-    with open("task4_results.txt", "w") as out_file:
-        out_file.write("TASK 4 OPTIMAL SWITCH RESULTS\n\n")
+    with open("optimal_switch_results.txt", "w") as out_file:
+        out_file.write("OPTIMAL SWITCH RESULTS\n\n")
 
     # enumerate to easily access previous/next switches
     for idx, switch in enumerate(SWITCHES_DATA):
@@ -268,7 +268,7 @@ def main():
         )
         
         print(f"\n{result_str}")
-        with open("task4_results.txt", "a") as out_file:
+        with open("optimal_switch_results.txt", "a") as out_file:
             out_file.write(result_str)
 
 if __name__ == "__main__":

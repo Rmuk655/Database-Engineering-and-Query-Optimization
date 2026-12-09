@@ -1,8 +1,7 @@
-## Task 2: Index Usage  
-# Part A: Query Parameter Computation for Target Selectivity
+# Query Parameter Computation for Target Selectivity
 
 ### Objective
-The objective of this task is to compute a query parameter value for a given column such that a range query achieves a specified target selectivity.
+The goal is to compute a query parameter value for a given column such that a range query achieves a specified target selectivity.
 
 Selectivity is defined as the fraction of input rows that satisfy a given predicate condition. For example, a selectivity of 0.25 means that 25% of the total rows in the table satisfy the condition.
 
@@ -42,8 +41,8 @@ The program maintains a global variable no_of_queries, which tracks the total nu
 
 ### Input Format
 The program accepts command-line arguments as follows:
-python3 task2A.py <column_name> <target_selectivity>
-Example: python3 task2A.py l_quantity 0.25
+python3 selectivity_threshold.py <column_name> <target_selectivity>
+Example: python3 selectivity_threshold.py l_quantity 0.25
 
 ---
 
@@ -70,7 +69,7 @@ ACTUAL_SELECTIVITY: 0.26
 ---
 
 ### Files Included
-- `task2A.py` – Python implementation for computing the query parameter
+- `selectivity_threshold.py` – Python implementation for computing the query parameter
 - `README.md` – Description of approach and usage
 
 ---
@@ -78,4 +77,4 @@ ACTUAL_SELECTIVITY: 0.26
 ### Notes
 - The program uses a tolerance of ±0.01 * selectivity (or the closest possible value) for selectivity as specified.
 - The use of Binary search with time complexity O(log n) ensures efficiency and reduces the time taken for large datasets.
-- The core logic and main functions used to compute query parameters are reused in Part B.
+- The core logic and main functions used to compute query parameters are reused in [`../scan-performance/`](../scan-performance/).

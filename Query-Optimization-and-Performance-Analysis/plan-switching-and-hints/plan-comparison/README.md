@@ -1,7 +1,7 @@
-## Task 1: Plan Comparison (Done on Krishnan's Laptop, Roll no: CS24BTECH11036)
+# Plan Comparison
 
 ### Objective
-The objective of this task is to write a function to determine if two given compile time Query Plans Pi and Pj are structurally identical or not.
+The goal is to write a function to determine if two given compile time Query Plans Pi and Pj are structurally identical or not.
 
 Two Query Plans Pi and Pj are structurally identical if the operator algorithms and their sequence are identical and they differ in their parameter values (i and j) only.
 
@@ -40,8 +40,8 @@ Physical Operator Tree: The structure that discounts the query parameter values 
 ---
 
 ### Input Format
-The program takes no inputs from the command line, rather we must ensure two .json files named plan1.json and plan2.json exist in the same subfolder of the assignment as task1.py containing valid query plans for two different PostgreSQL queries.
-The program can be run through the command-line as: python3 task1.py.
+The program takes no inputs from the command line, rather we must ensure two .json files named plan1.json and plan2.json exist in the same folder as plan_comparison.py containing valid query plans for two different PostgreSQL queries.
+The program can be run through the command-line as: python3 plan_comparison.py.
 
 ---
 
@@ -57,7 +57,7 @@ The program prints one of the following lines on the screen:
 - The data distribution in the 3 tables of the tpch_db database in PostgreSQL does not change during execution.
 - The lineitem, orders, customer table exists in the PostgreSQL database tpch_db.
 - The files plan1.json, plan2.json are valid .json files. 
-- The files plan1.json, plan2.json exist in the same subfolder of the assignment as task1.py.
+- The files plan1.json, plan2.json exist in the same folder as plan_comparison.py.
 - The content of the 2 files plan1.json and plan2.json does not change during execution.
 
 ---
@@ -65,13 +65,13 @@ The program prints one of the following lines on the screen:
 ### Files Included
 - `plan1.json` - Input .json file 1 containing the PostgreSQL compile time query plan for the query Pi.
 - `plan2.json` - Input .json file 2 containing the PostgreSQL compile time query plan for the query Pj.
-- `task1.py` – Python implementation for determining if two PostgreSQL compile time query plans are equivalent or not.
+- `plan_comparison.py` – Python implementation for determining if two PostgreSQL compile time query plans are equivalent or not.
 - `README.md` – Description of approach and usage
 
 ---
 
 ### Notes
 - The use of for key in clause ensures that only relevant fields of the query plan are compared increasing efficiency and reducing the time taken for large datasets.
-- The core logic and main functions used to compute query parameters are reused in task2.
+- The core logic and main functions used to compute query parameters are reused in [`../plan-switch-detection/`](../plan-switch-detection/).
 
 ---

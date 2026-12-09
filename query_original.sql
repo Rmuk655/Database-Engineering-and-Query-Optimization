@@ -1,6 +1,5 @@
--- Group01_query.sql
--- Queries for Assignment 1 (Chinook Database)
--- Group Number: 01
+-- query_original.sql
+-- First version of the Chinook queries (see query.sql for the current one)
 
 -- Below are the set of commands needed to be run to connect the database to PostgreSQL.
 -- Quit
@@ -13,8 +12,8 @@
 -- \i Chinook_PostgreSql.sql
 -- \dt
 -- SELECT * FROM Artist LIMIT 5;
--- psql -U postgres -d chinook -f "C:\Users\rmuku\Personal\IITH\Semester 3\CS3550 - DBMS 1\Assignments\Assignment 1\Group01_query.sql"
--- psql -U postgres -d chinook -f "C:\Users\rmuku\Personal\IITH\Semester 3\CS3550 - DBMS 1\Assignments\Assignment 1\Group01_query.sql" > "C:\Users\rmuku\Personal\IITH\Semester 3\CS3550 - DBMS 1\Assignments\Assignment 1\Group01_output.txt"
+-- psql -U postgres -d chinook -f query.sql
+-- psql -U postgres -d chinook -f query.sql > query_output.txt
 
 -- Q1: Find the manager(s) to whom the most number of employees report to. Print such managers’ id, name and the total number of employees that report to them.
 -- SELECT reports_to, COUNT(employee_id) AS num_reports FROM Employee GROUP BY reports_to;

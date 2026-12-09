@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Setup for Ubuntu/WSL: PostgreSQL 17 (+ pg_hint_plan), Python venv, TPC-H database.
-# Run:  PGPASSWORD=<choose a password> bash setup.sh [scale-factor]   (default 0.1; assignments used 10)
+# Run:  PGPASSWORD=<choose a password> bash setup.sh [scale-factor]   (default 0.1; the committed analyses used 10)
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")"
 SCALE="${1:-0.1}"
@@ -17,10 +17,10 @@ sudo service postgresql start || sudo systemctl start postgresql
 # Password for the default 'postgres' user, used by setup_tpch.py over TCP (localhost:5432).
 sudo -u postgres psql -c "ALTER USER postgres PASSWORD '${PGPASSWORD}';"
 
-# pg_hint_plan is needed only by Assignment2/task4 (vendored copy in the repo).
-if [ -d Assignment2/pg_hint_plan-REL17_1_7_1 ]; then
-  (cd Assignment2/pg_hint_plan-REL17_1_7_1 && make && sudo make install)
-  echo "NOTE: Assignment2/task4 also needs shared_preload_libraries = 'pg_hint_plan' in postgresql.conf, then a restart."
+# pg_hint_plan is needed only by plan-switching-and-hints/optimal-switch-points (vendored copy in the repo).
+if [ -d plan-switching-and-hints/pg_hint_plan-REL17_1_7_1 ]; then
+  (cd plan-switching-and-hints/pg_hint_plan-REL17_1_7_1 && make && sudo make install)
+  echo "NOTE: plan-switching-and-hints/optimal-switch-points also needs shared_preload_libraries = 'pg_hint_plan' in postgresql.conf, then a restart."
 fi
 
 python3 -m venv .venv

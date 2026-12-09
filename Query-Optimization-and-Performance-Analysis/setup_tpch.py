@@ -1,10 +1,10 @@
-"""Create and load the TPC-H database (default name: tpch_db) used by the assignments.
+"""Create and load the TPC-H database (default name: tpch_db) used by the experiments.
 
 Data is generated with DuckDB's built-in TPC-H generator, so no external dbgen tool is needed.
 
     pip install -r requirements-data.txt
     export PGPASSWORD=<your postgres password>      # and PGHOST / PGPORT / PGUSER if not the defaults
-    python setup_tpch.py --scale 0.1                # 0.1 is about 600k lineitem rows; the assignments used 10
+    python setup_tpch.py --scale 0.1                # 0.1 is about 600k lineitem rows; the committed analyses used 10
 """
 import argparse
 import os

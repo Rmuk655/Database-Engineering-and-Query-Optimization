@@ -2,7 +2,7 @@ import os
 import psycopg2
 from psycopg2 import sql
 import sys
-# csv imported for creating a file output.csv which task2B.py uses to access the selectivity values.
+# csv imported for creating a file output.csv which scan_performance.py uses to access the selectivity values.
 import csv
 
 # ------------------------------------------------------------
@@ -154,12 +154,12 @@ def main():
     # We store the value of X as quan.
     quan = get_quantity_for_selectivity(cursor, sel)
 
-    # We print our values according to the output format of task2A.py.
+    # We print our values according to the output format of selectivity_threshold.py.
     print(f"QUERY_PARAMETER: {quan:.1f}")
     print(f"QUERIES_EXECUTED: {no_of_queries}")
     print(f"ACTUAL_SELECTIVITY: {verify_selectivity(cursor, quan, total_rows):.4f}")
 
-    # The code for generating a csv file output.csv, which contains the values of sel, actual_sel which task2B.py uses.
+    # The code for generating a csv file output.csv, which contains the values of sel, actual_sel which scan_performance.py uses.
     # sel = [i * 0.02 for i in range(51)]
     # params = []
     # acl_sel = []
