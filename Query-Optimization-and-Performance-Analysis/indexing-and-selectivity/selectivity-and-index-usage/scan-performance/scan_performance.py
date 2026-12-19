@@ -35,8 +35,7 @@ def connect_to_db():
 
 def get_total_rows(cursor):
     """
-    TODO:
-    Write a query to return total number of rows in lineitem table.
+    Return the total number of rows in the lineitem table.
     """
     cursor.execute("SELECT COUNT(*) FROM lineitem")
     return cursor.fetchone()[0]
@@ -44,16 +43,10 @@ def get_total_rows(cursor):
 
 def get_quantity_for_selectivity(min_val, max_val, cursor, selectivity, total_rows):
     """
-    TODO:
     Given a selectivity value (0–1), compute and return an l_quantity
     constant such that l_quantity <= constant achieves that selectivity.
     """
-    # cursor.execute(f"SELECT MIN({l_quantity}), MAX({l_quantity}) FROM lineitem")
-    # min_val, max_val = cursor.fetchone()
-    # min_val = float(min_val)
-    # max_val = float(max_val)
     quan = (max_val - min_val) * selectivity + min_val
-    # total_rows = get_total_rows(cursor)
     actual_sel = verify_selectivity(cursor, quan, total_rows)
     if(abs(actual_sel - selectivity) <= 0.01 * selectivity):
         return quan
@@ -88,7 +81,6 @@ def get_quantity_for_selectivity(min_val, max_val, cursor, selectivity, total_ro
 
 def verify_selectivity(cursor, quantity_threshold, total_rows):
     """
-    TODO:
     Verify the actual selectivity achieved by the computed threshold.
     """
     cursor.execute(f"SELECT COUNT(*) FROM lineitem WHERE {l_quantity} <= %s",(quantity_threshold,))
@@ -97,7 +89,6 @@ def verify_selectivity(cursor, quantity_threshold, total_rows):
 
 def main():
     """
-    TODO:
     1. Connect to the database
     2. Read selectivity from user
     3. Call required functions
@@ -108,7 +99,6 @@ def main():
     cursor = conn.cursor()
     total_rows = get_total_rows(cursor)
 
-    # sel = [i * 0.02 for i in range(51)]
     params = []
     acl_sel = []
 
@@ -119,15 +109,6 @@ def main():
             params.append(float(row["quantity"]))
             acl_sel.append(float(row["actual_selectivity"]))
 
-    # cursor.execute(f"SELECT MIN({l_quantity}), MAX({l_quantity}) FROM lineitem")
-    # min_val, max_val = cursor.fetchone()
-    # min_val = float(min_val)
-    # max_val = float(max_val)
-    # for s in sel:
-        # p = (max_val - min_val) * s + min_val
-        # p = get_quantity_for_selectivity(min_val, max_val, cursor, s, total_rows)
-        # params.append(p)
-        # acl_sel.append(verify_selectivity(cursor, p, total_rows))
 
     dura_no_index = []
     dura_index = []
@@ -142,7 +123,6 @@ def main():
     for p in params:
         start = time.perf_counter()
         cursor.execute("SELECT COUNT(*) FROM lineitem WHERE l_quantity <= %s ", (p,))
-        # cursor.fetchall()
         cursor.fetchone()
         end = time.perf_counter()
         dura_no_index.append((end - start) * 1000)
@@ -156,7 +136,6 @@ def main():
     for p in params:
         start = time.perf_counter()
         cursor.execute("SELECT COUNT(*) FROM lineitem WHERE l_quantity <= %s ", (p,))
-        # cursor.fetchall()
         cursor.fetchone()
         end = time.perf_counter()
         dura_index.append((end - start) * 1000)
@@ -169,14 +148,12 @@ def main():
     for p in params:
         start = time.perf_counter()
         cursor.execute("SELECT COUNT(*) FROM lineitem WHERE l_quantity <= %s ", (p,))
-        # cursor.fetchall()
         cursor.fetchone()
         end = time.perf_counter()
         dura_index_no_seq.append((end - start) * 1000)
     
     cursor.execute("CLUSTER lineitem USING idx_l_quantity")
     cursor.execute("ANALYZE lineitem")
-    # conn.commit()
 
     cursor.execute("SET enable_seqscan = ON")
     cursor.execute("SET enable_indexscan = ON")
@@ -185,7 +162,6 @@ def main():
     for p in params:
         start = time.perf_counter()
         cursor.execute(f"SELECT COUNT(*) FROM lineitem WHERE {l_quantity} <= %s ", (p,))
-        # cursor.fetchall()
         cursor.fetchone()
         end = time.perf_counter()
         dura_clus.append((end - start) * 1000)
@@ -198,7 +174,6 @@ def main():
     for p in params:
         start = time.perf_counter()
         cursor.execute("SELECT COUNT(l_quantity) FROM lineitem WHERE l_quantity <= %s ", (p,))
-        # cursor.fetchall()
         cursor.fetchone()
         end = time.perf_counter()
         dura_index_col.append((end - start) * 1000)

@@ -43,8 +43,7 @@ def connect_to_db():
 # This function returns the total number of rows in the lineitem table.
 def get_total_rows(cursor):
     """
-    TODO:
-    Write a query to return total number of rows in lineitem table.
+    Return the total number of rows in the lineitem table.
     """
     # SELECT COUNT(*) returns the number of rows present in the lineitem table.
     cursor.execute("SELECT COUNT(*) FROM lineitem")
@@ -58,7 +57,6 @@ def get_total_rows(cursor):
 # This function returns the value of X corresponding to the given value of selectivity.
 def get_quantity_for_selectivity(cursor, selectivity):
     """
-    TODO:
     Given a selectivity value (0–1), compute and return an l_quantity
     constant such that l_quantity <= constant achieves that selectivity.
     """
@@ -119,7 +117,6 @@ def get_quantity_for_selectivity(cursor, selectivity):
 # This function returns the value of selectivity corresponding to the given value of X for verification.
 def verify_selectivity(cursor, quantity_threshold, total_rows):
     """
-    TODO:
     Verify the actual selectivity achieved by the computed threshold.
     """
     # We call the COUNT(*) query and increment the no of queries by 1.
@@ -133,7 +130,6 @@ def verify_selectivity(cursor, quantity_threshold, total_rows):
 # Main function which runs the code.
 def main():
     """
-    TODO:
     1. Connect to the database
     2. Read selectivity from user
     3. Call required functions

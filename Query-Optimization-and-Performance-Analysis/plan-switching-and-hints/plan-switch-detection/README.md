@@ -5,7 +5,7 @@ The goal is to identify all Plan switches where the PostgreSQL optimizer changes
 
 ---
 
-### Problem Statement
+### Goal
 Implement an efficient algorithm to explore the parameter space to detect plan switches. Determine the valid parameter range for the query by examining the dataset. Perform this computation for all three benchmark queries.
 
 ---
@@ -64,7 +64,6 @@ Plan Switch 2: 1992-02-21 and 1992-02-22
 ### Files Included
 - `plan_switch_detection.py` – Python implementation for detection plan switches
 - `output.txt` - Lists all detected plan switches of each query.
-- `analysis.pdf` - Containing details of the dates at which each plan switch occurs, the plan before and the plan after.
 - `README.md` – Description of approach and usage
 
 ---

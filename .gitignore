@@ -4,3 +4,9 @@
 graphify-out/
 .vscode/
 .tools/
+
+# Per-task submission write-ups (kept locally, not published)
+Query-Optimization-and-Performance-Analysis/indexing-and-selectivity/selectivity-and-index-usage/scan-performance/Analysis.pdf
+Query-Optimization-and-Performance-Analysis/plan-switching-and-hints/hinted-plans/analysis.pdf
+Query-Optimization-and-Performance-Analysis/plan-switching-and-hints/optimal-switch-points/analysis.pdf
+Query-Optimization-and-Performance-Analysis/plan-switching-and-hints/plan-switch-detection/analysis.pdf

@@ -7,7 +7,7 @@ Selectivity is defined as the fraction of input rows that satisfy a given predic
 
 ---
 
-### Problem Statement
+### Goal
 Given a column name (e.g., `l_quantity`) and a target selectivity (sel) value between 0 and 1, write a program that computes a value X such that the selectivity of the query: SELECT * FROM lineitem WHERE <column_name> <= X; is approximately same as the target selectivity specified in the input.
 
 A tolerance of **± 1% * (selectivity)** with respect to the target selectivity is allowed. If the value we get even after the maximum number of iterations is not within this range, we treat it as the closest possible value and return it directly.
