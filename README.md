@@ -2,6 +2,19 @@
 
 PostgreSQL projects covering relational queries, business analytics and query-performance analysis.
 
+## Results
+
+TPC-H `lineitem` revenue query (ship-date, discount and quantity filters), execution time per index strategy:
+
+| Index strategy | Time (ms) |
+|---|---|
+| No index (sequential scan) | 480.76 |
+| Best single column `(l_shipdate)` | 188.85 |
+| Best 3-column `(l_discount, l_shipdate, l_quantity)` | 87.05 |
+| Covering index, `INCLUDE (l_extendedprice)` | 25.49 |
+
+Source: [multi-index-plans/analysis.pdf](Query-Optimization-and-Performance-Analysis/indexing-and-selectivity/multi-index-plans/analysis.pdf).
+
 ## Setup
 
 Ubuntu or WSL with `sudo`. `bash setup.sh` installs PostgreSQL (`postgresql`, `postgresql-client`), starts the server, loads Chinook from `chinook/Chinook_PostgreSql.sql` (the script drops and recreates a database named `chinook`, so it overwrites an existing one with that name) and runs `query.sql`.
